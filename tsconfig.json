@@ -1,0 +1,29 @@
+{
+	"compilerOptions": {
+		"esModuleInterop": true,
+		"forceConsistentCasingInFileNames": true,
+		"skipLibCheck": true,
+		"resolveJsonModule": true,
+		"ignoreDeprecations": "6.0",
+		"strict": true,
+		"lib": ["ESNext"],
+		"target": "ESNext",
+		"module": "NodeNext",
+		"moduleResolution": "NodeNext",
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"noImplicitReturns": true,
+		"noImplicitOverride": true,
+		"outDir": "./build",
+		"rootDir": ".",
+		"baseUrl": "./src",
+		"paths": {
+		  "#server": ["./server.ts"],
+      "#env": ["./env.ts"],
+      "#modules": ["./modules/index.ts"],
+      "#prisma/client": ["./database/generated/prisma/client.ts"]
+		}
+	},
+    "include": ["src", "prisma.config.ts"],
+	"exclude": ["node_modules"]
+}

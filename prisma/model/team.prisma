@@ -1,0 +1,27 @@
+
+model TeamMember { 
+    id String @id @default(uuid())
+    userId String @map("user_id")
+    teamId String @map("team_id")
+    
+    team Team @relation(fields: [teamId], references: [id])
+    user User @relation(fields: [userId], references: [id])
+
+    createdAt DateTime @default(now()) @map("created_at")
+    
+    @@map("team_members")
+}
+
+model Team { 
+     id String @id @default(uuid())
+     name String @db.VarChar(100)
+     description String?
+      
+     members TeamMember[]
+     tasks Task[]
+
+     createdAt DateTime @default(now()) @map("created_at")
+     updatedAt DateTime @updatedAt @map("updated_at")
+
+     @@map("teams")
+}

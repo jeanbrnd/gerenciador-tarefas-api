@@ -1,0 +1,20 @@
+
+enum Role { 
+    admin
+    member
+}
+
+model User { 
+    id String @id @default(uuid())
+    name String @db.VarChar(100)
+    email String  @unique @db.VarChar(150)
+    password String @db.VarChar(255)
+    role Role @default(member)
+    tasks Task[]
+    teams TeamMember[]
+
+    createdAt DateTime @default(now()) @map("created_at")
+    updatedAt DateTime @updatedAt @map("updated_at")
+
+    @@map("users")
+} 
